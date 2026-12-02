@@ -113,6 +113,28 @@ class StaticSiteTests(unittest.TestCase):
             {"https://fonts.googleapis.com", "https://fonts.gstatic.com"},
         )
 
+    def test_404_content_security_policy_blocks_scripts_and_remote_resources(self):
+        page = AssetParser()
+        page.feed((ROOT / "404.html").read_text(encoding="utf-8"))
+        self.assertEqual(len(page.content_security_policies), 1)
+
+        directives = {}
+        for directive in page.content_security_policies[0].split(";"):
+            parts = directive.strip().split()
+            if parts:
+                directives[parts[0]] = parts[1:]
+
+        self.assertEqual(directives.get("default-src"), ["'none'"])
+        self.assertEqual(directives.get("base-uri"), ["'none'"])
+        self.assertEqual(directives.get("connect-src"), ["'none'"])
+        self.assertEqual(directives.get("font-src"), ["'none'"])
+        self.assertEqual(directives.get("form-action"), ["'none'"])
+        self.assertEqual(directives.get("frame-src"), ["'none'"])
+        self.assertEqual(directives.get("img-src"), ["'self'"])
+        self.assertEqual(directives.get("object-src"), ["'none'"])
+        self.assertEqual(directives.get("script-src"), ["'none'"])
+        self.assertEqual(directives.get("style-src"), ["'self'"])
+
     def test_mobile_navigation_has_accessible_control_relationship(self):
         html = self.index_path.read_text(encoding="utf-8")
         self.assertIn('aria-controls="primary-nav"', html)
