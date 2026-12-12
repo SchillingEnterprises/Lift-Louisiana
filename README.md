@@ -1,5 +1,7 @@
 # Lift Louisiana
 
+[![CI](https://github.com/SchillingEnterprises/Lift-Louisiana/actions/workflows/pages.yml/badge.svg)](https://github.com/SchillingEnterprises/Lift-Louisiana/actions/workflows/pages.yml)
+
 A responsive, static showcase for Lift Louisiana, focused on community, advocacy, and reproductive health care access in Louisiana. The site is built with HTML, CSS, and a small amount of vanilla JavaScript; it has no application backend, build step, or package installation.
 
 ## Run locally
@@ -59,3 +61,11 @@ The site has no first-party analytics, forms, accounts, or backend. Its Content 
 ## License
 
 See [LICENSE](LICENSE) for the repository's license terms.
+
+## Tech stack
+
+HTML · CSS · vanilla JavaScript · GitHub Pages.
+
+## Contributing
+
+Issues and pull requests are welcome. Keep changes small and reviewed, preserve historical/archival material unless a change explicitly targets it, never commit secrets or real `.env` values (use the example env file where one exists), and run the repository's existing checks before opening a pull request.
