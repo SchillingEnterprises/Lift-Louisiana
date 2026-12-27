@@ -28,3 +28,14 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# --- Dec 2026 hygiene additions (secrets, caches, OS/editor/AI local state) ---
+!.env.sample
+!.env.template
+.npm/
+._*
+.claude/settings.local.json
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache*/
+.venv/
