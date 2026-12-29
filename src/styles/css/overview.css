@@ -164,7 +164,7 @@ button{font:inherit}
   }
 }
 
-@layer perfection {
+/* Perfection overrides (unlayered so they win over the originals above by source order) */
   :root { color-scheme: light dark; }
   .action-grid, .mission-grid { container-type: inline-size; container-name: grid; }
   @container grid (max-width: 620px) {
@@ -182,4 +182,4 @@ button{font:inherit}
     .action-card h3, .action-card > a, .inline-link, .card-symbol { color:#cfe3c8; }
   }
   @media print { .site-header, .hero-side-note, .menu-toggle { display: none !important; } .hero { min-height: 0; padding-block: 2rem; } }
-}
+
