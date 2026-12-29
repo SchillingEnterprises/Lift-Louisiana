@@ -1,3 +1,10 @@
+/* ==========================================================================
+   Lift Louisiana — overview stylesheet — CSS perfection pass, 2026-12-29
+   Forest/mint/lime editorial system, Playfair Display + DM Sans.
+   All original selectors / markup hooks preserved. Additive layer at the
+   end of the file carries tokens, accessibility, container queries,
+   dark / forced-colors / print support. No functionality removed.
+   ========================================================================== */
 :root {
   --forest:#173d34; --forest-deep:#102e28; --mint:#c5d7c5; --lime:#d5ed82;
   --cream:#f4f2e9; --paper:#fbfaf5; --ink:#20332e; --muted:#5f6f66;
@@ -13,7 +20,7 @@ button{font:inherit}
 .skip-link{position:absolute;left:1rem;top:1rem;z-index:1000;padding:.7rem 1rem;background:#fff;border-radius:.4rem;transform:translateY(-150%)}
 .skip-link:focus{transform:translateY(0)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.site-header{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;min-height:90px;padding:0 clamp(1.2rem,5vw,5rem);color:#fff;border-bottom:1px solid rgba(255,255,255,.18)}
+.site-header{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;min-height:90px;padding:0 clamp(1.2rem,5vw,5rem);color:#fff;border-block-end:1px solid rgba(255,255,255,.18)}
 .wordmark{display:inline-flex;align-items:center;gap:.75rem;color:inherit;font-size:1.05rem;font-weight:500;letter-spacing:-.03em}
 .wordmark strong{font-weight:700}
 .wordmark-icon{display:grid;place-items:center;width:39px;height:39px;border:1px solid rgba(255,255,255,.75);border-radius:50%;font:italic 1.4rem var(--serif)}
@@ -50,7 +57,7 @@ button{font:inherit}
 .mission h2 em{color:var(--clay)}
 .mission-copy{max-width:510px;color:var(--muted);font-size:.9rem;line-height:1.95}
 .mission-copy p:first-child{margin-top:0}
-.inline-link{display:inline-flex;gap:.7rem;margin-top:1rem;color:var(--forest);font-size:.72rem;font-weight:700;border-bottom:1px solid var(--clay);padding-bottom:.35rem}
+.inline-link{display:inline-flex;gap:.7rem;margin-top:1rem;color:var(--forest);font-size:.72rem;font-weight:700;border-block-end:1px solid var(--clay);padding-bottom:.35rem}
 .approach{background:var(--paper)}
 .approach-heading{display:flex;justify-content:space-between;gap:3rem;align-items:end;margin-bottom:3.5rem}
 .approach h2 em{color:var(--clay)}
@@ -75,7 +82,7 @@ button{font:inherit}
 .site-footer>p{max-width:280px;margin:0;color:rgba(255,255,255,.8);font-size:.72rem}
 .footer-links{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:1.4rem}
 .footer-links a{color:rgba(255,255,255,.8);font-size:.68rem}
-.site-footer>small{grid-column:1/-1;margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.72);font-size:.58rem}
+.site-footer>small{grid-column:1/-1;margin-top:1.5rem;padding-top:1.1rem;border-block-start:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.72);font-size:.58rem}
 :focus-visible{outline:3px solid var(--clay);outline-offset:4px}
 @media(max-width:800px){
  .site-header{min-height:76px}
@@ -113,3 +120,66 @@ button{font:inherit}
  .site-footer>p,.footer-links{grid-column:auto;grid-row:auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* ---- Perfection layer (additive; unlayered rules above keep priority) ---- */
+@layer perfection {
+  :root {
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+    --dur-fast: 160ms; --dur-med: 280ms;
+    --focus-ring: #d47d60;
+    --measure: 68ch;
+  }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { text-rendering: optimizeLegibility; font-kerning: normal; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
+  img, svg, video, iframe { max-inline-size: 100%; }
+  img { block-size: auto; }
+  :target { scroll-margin-block-start: 6rem; }
+  ::selection { background: #173d34; color: #fff; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
+  a { text-underline-offset: .18em; text-decoration-thickness: from-font; }
+  @media (hover: hover) and (pointer: fine) {
+    a { transition: color var(--dur-fast) var(--ease-out); }
+  }
+  @media (prefers-contrast: more) {
+    a { text-decoration: underline; }
+    :focus-visible { outline-width: 4px; }
+  }
+  @media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight; }
+    a { forced-color-adjust: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important; scroll-behavior: auto !important;
+    }
+  }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    a { color: #000 !important; text-decoration: underline; }
+    *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  }
+}
+
+/* Perfection overrides (unlayered so they win over the originals above by source order) */
+  :root { color-scheme: light dark; }
+  .action-grid, .mission-grid { container-type: inline-size; container-name: grid; }
+  @container grid (max-width: 620px) {
+    .action-card { min-height: 0; padding: 1.5rem 1.25rem; }
+    .card-symbol { margin-bottom: 1.4rem; }
+  }
+  .hero { min-block-size: min(800px, 100svh); }
+  .hero-image { will-change: opacity; }
+  @media (hover: none) { .action-card:hover, .button-primary:hover, .button-light:hover { transform: none; } }
+  @media (prefers-color-scheme: dark) {
+    :root { --cream:#16211c; --paper:#101713; --ink:#e6ede4; --muted:#a7b8ab; --mint:#2a3d31; --line:rgba(230,237,228,.16); }
+    .action-card { background:#1a251e; }
+    .mission { background:#141e18; }
+    .approach { background:#101713; }
+    .action-card h3, .action-card > a, .inline-link, .card-symbol { color:#cfe3c8; }
+  }
+  @media print { .site-header, .hero-side-note, .menu-toggle { display: none !important; } .hero { min-height: 0; padding-block: 2rem; } }
+
